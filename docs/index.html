@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Citrus D365 UDE Storage Manager</title>
+  <meta name="description" content="Free up disk space on your Dynamics 365 FinOps UDE dev machine safely. Local Web UI dashboard and PowerShell module for App Versions, XRef LocalDBs, RuntimeSymLinks, and Logs.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Citrus D365 UDE Storage Manager">
+  <meta property="og:description" content="A lightweight local Web UI and PowerShell tool to analyze, cascade-check, and safely clean up Dynamics 365 FinOps UDE storage.">
+  <meta property="og:url" content="https://shashisadasivan.github.io/Citrus-D365-FO-SCM-UDE-manager/">
+  <meta property="og:image" content="https://shashisadasivan.github.io/Citrus-D365-FO-SCM-UDE-manager/assets/feature-banner.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Citrus D365 UDE Storage Manager">
+  <meta name="twitter:description" content="Analyze, cascade-check, and safely reclaim gigabytes on your D365 FinOps UDE dev machine.">
+  <meta name="twitter:image" content="https://shashisadasivan.github.io/Citrus-D365-FO-SCM-UDE-manager/assets/feature-banner.jpg">
+  <link rel="icon" type="image/png" href="assets/citrus-logo.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <img src="assets/citrus-logo.png" alt="Citrus technologies NZ" class="nav-logo">
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#why">Why It Matters</a>
+        <a href="#features">Features</a>
+        <a href="#quickstart">Quick Start</a>
+        <a href="https://github.com/shashisadasivan/Citrus-D365-FO-SCM-UDE-manager" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">GitHub</a>
+        <button id="themeToggle" class="btn btn-ghost btn-sm" type="button" aria-label="Toggle dark or light theme">Light</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">Open-Source Tool &bull; .NET 10 + PowerShell</div>
+          <h1>Free Up Disk Space on Your <span class="accent">D365 FinOps UDE</span> Machine</h1>
+          <p class="lead">
+            If you've been using the <strong>Unified Developer Experience (UDE)</strong> locally, you've probably had that moment where your <code>C:</code> drive suddenly runs out of space—and the culprit is sitting right here:
+          </p>
+          <div class="path-pill mono">C:\Users\&lt;UserName&gt;\AppData\Local\Microsoft\Dynamics365</div>
+          <p class="lead-sub">
+            Before you know it, you're sitting on 100+ GB of old app versions, orphaned XRef LocalDB databases, stale <code>RuntimeSymLinks</code> junctions, and extension logs. Citrus D365 UDE Storage Manager scans it all and shows you what's actually safe to clean up.
+          </p>
+          <div class="hero-actions">
+            <a href="#quickstart" class="btn btn-primary">Quick Start</a>
+            <a href="https://github.com/shashisadasivan/Citrus-D365-FO-SCM-UDE-manager" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.07.78 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/>
+              </svg>
+              <span>View on GitHub</span>
+            </a>
+          </div>
+        </div>
+        <div class="hero-media">
+          <div class="banner-frame">
+            <img src="assets/feature-banner.jpg" alt="D365 FinOps UDE Storage Manager — Analyze, Cascade, Reclaim Disk Space" class="feature-banner">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Manual Cleanup Is Risky -->
+    <section id="why" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Why cleaning it up manually is risky</h2>
+          <p>Every UDE upgrade leaves gigabytes behind—and deleting the wrong folder can break an active environment or touch your source repo.</p>
+        </div>
+        <div class="card-grid card-grid-3">
+          <article class="card">
+            <div class="card-icon icon-citrus" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+              </svg>
+            </div>
+            <h3>Shared App Versions</h3>
+            <p>Each downloaded version takes 15–18+ GB and can be <strong>shared across multiple UDE environments</strong>. Delete the wrong one and you break another active setup.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon icon-sky" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                <ellipse cx="12" cy="5" rx="9" ry="3"/>
+                <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/>
+                <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
+              </svg>
+            </div>
+            <h3>Locked LocalDB XRef Files</h3>
+            <p>Cross-reference <code>.mdf</code>/<code>.ldf</code> databases (7–15 GB each) stay attached in <code>(LocalDB)\MSSQLLocalDB</code>, locking files until detached properly.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon icon-emerald" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+              </svg>
+            </div>
+            <h3>NTFS Junctions to Source Code</h3>
+            <p><code>RuntimeSymLinks</code> folders contain <strong>NTFS junctions pointing straight to your source code repo</strong>—definitely not something you want to wipe accidentally.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- What It Does -->
+    <section id="features" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>What it does</h2>
+          <p>Lightweight, zero-NuGet-dependency tooling built specifically for D365 FinOps UDE workstations.</p>
+        </div>
+        <div class="card-grid card-grid-2">
+          <article class="card">
+            <div class="badge badge-citrus">Web Dashboard</div>
+            <h3>Interactive Local Web UI</h3>
+            <p>Launches right in your browser on <code>127.0.0.1</code> with Dark/Light mode, a live scan <code>%</code> progress bar, and visual space breakdowns across App Versions, <code>XPPConfig</code> / XRef DBs, <code>RuntimeSymLinks</code>, and <code>Logs</code>.</p>
+          </article>
+          <article class="card">
+            <div class="badge badge-sky">Cascade Engine</div>
+            <h3>Smart Cascade Detection</h3>
+            <p>Check an old or superseded environment config and it instantly tells you if an older App Version or SymLink just became unreferenced too—while keeping shared versions protected when another environment still needs them.</p>
+          </article>
+          <article class="card">
+            <div class="badge badge-emerald">Safety First</div>
+            <h3>Safe by Default</h3>
+            <p>Unlinks NTFS junctions without touching your source repo, detaches scoped <code>(LocalDB)\MSSQLLocalDB</code> databases cleanly, flags ghost catalog entries, supports <strong>Dry-Run Preview</strong>, <strong>Recycle Bin / Permanent Delete</strong>, and exports reviewable <code>.ps1</code> scripts.</p>
+          </article>
+          <article class="card">
+            <div class="badge badge-violet">Automation</div>
+            <h3>PowerShell Friendly</h3>
+            <p>Ships with a PowerShell 5.1 &amp; 7+ module (<code>Get-D365UdeInventory</code>, <code>Get-D365UdeCleanupRecommendation</code>, <code>Remove-D365UdeItem -WhatIf</code>, <code>Export-D365UdeCleanupScript</code>) if you prefer staying in the terminal.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Start -->
+    <section id="quickstart" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Quick Start</h2>
+          <p>Requires <strong>.NET 10 SDK</strong> and <strong>Windows PowerShell 5.1</strong> or <strong>PowerShell 7+</strong>.</p>
+        </div>
+
+        <div class="code-stack">
+          <div class="code-card">
+            <div class="code-header">
+              <span>1. Clone &amp; Launch the Local Browser Dashboard</span>
+              <button class="copy-btn" type="button" data-copy-target="cmd-launch">Copy</button>
+            </div>
+            <pre><code id="cmd-launch">git clone https://github.com/shashisadasivan/Citrus-D365-FO-SCM-UDE-manager.git
+cd Citrus-D365-FO-SCM-UDE-manager
+
+# Launch the interactive Web UI
+.\Launch-UdeManager.ps1</code></pre>
+          </div>
+
+          <div class="code-card">
+            <div class="code-header">
+              <span>2. Run Directly from PowerShell (with -WhatIf)</span>
+              <button class="copy-btn" type="button" data-copy-target="cmd-ps">Copy</button>
+            </div>
+            <pre><code id="cmd-ps">Import-Module .\powershell\CitrusD365UDEManager\CitrusD365UDEManager.psd1
+
+# Review recommended cleanup candidates
+Get-D365UdeCleanupRecommendation | Format-Table Id, Category, Name, SizeFormatted, Status
+
+# Dry-run recommended + superseded cleanup with cascade
+Get-D365UdeCleanupRecommendation -IncludeSuperseded |
+    Remove-D365UdeItem -Cascade -WhatIf</code></pre>
+          </div>
+
+          <div class="code-card">
+            <div class="code-header">
+              <span>3. Try It Safely with Mock Data</span>
+              <button class="copy-btn" type="button" data-copy-target="cmd-mock">Copy</button>
+            </div>
+            <pre><code id="cmd-mock">.\src\CitrusD365UDEManager\bin\Release\net10.0\CitrusD365UDEManager.exe generate-mock --out C:\Temp\MockDynamics365
+.\Launch-UdeManager.ps1 -Path C:\Temp\MockDynamics365 -SkipLocalDb</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="http://citrusD365.com" target="_blank" rel="noopener noreferrer">
+            <img src="assets/citrus-logo.png" alt="Citrus technologies NZ" class="footer-logo">
+          </a>
+          <div>
+            <div class="footer-madeby"><strong>Made by:</strong> Citrus technologies NZ</div>
+            <div class="footer-sub">Dynamics 365 Finance &amp; Operations Technical Specialists</div>
+          </div>
+        </div>
+        <div class="footer-links">
+          <a class="footer-pill" href="http://citrusD365.com" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
+            <span>http://citrusD365.com</span>
+          </a>
+          <a class="footer-pill" href="https://github.com/shashisadasivan/Citrus-D365-FO-SCM-UDE-manager" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
+              <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.07.78 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/>
+            </svg>
+            <span>GitHub Repository</span>
+          </a>
+        </div>
+      </div>
+      <div class="footer-disclaimer">
+        <strong>Disclaimer:</strong> This tool was built with the help of AI—always review what's selected and run <strong>Dry-Run Preview</strong> (<code>-WhatIf</code>) before deleting anything.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const btn = document.getElementById("themeToggle");
+      const saved = localStorage.getItem("citrus_pages_theme") || "dark";
+      document.documentElement.setAttribute("data-theme", saved);
+      btn.textContent = saved === "dark" ? "Light" : "Dark";
+
+      btn.addEventListener("click", () => {
+        const current = document.documentElement.getAttribute("data-theme") || "dark";
+        const next = current === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        localStorage.setItem("citrus_pages_theme", next);
+        btn.textContent = next === "dark" ? "Light" : "Dark";
+      });
+
+      document.querySelectorAll(".copy-btn").forEach((copyBtn) => {
+        copyBtn.addEventListener("click", async () => {
+          const target = document.getElementById(copyBtn.dataset.copyTarget);
+          if (!target) return;
+          try {
+            await navigator.clipboard.writeText(target.textContent);
+            const orig = copyBtn.textContent;
+            copyBtn.textContent = "Copied!";
+            setTimeout(() => { copyBtn.textContent = orig; }, 1400);
+          } catch {
+            copyBtn.textContent = "Select manually";
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

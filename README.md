@@ -78,6 +78,7 @@ dotnet build CitrusD365UDEManager.sln -c Release
 
 ## Credits & Links
 
+- **Project Page:** https://shashisadasivan.github.io/Citrus-D365-FO-SCM-UDE-manager/
 - **Made by:** Citrus technologies NZ
 - **Website:** http://citrusD365.com
 - **GitHub:** https://github.com/shashisadasivan/Citrus-D365-FO-SCM-UDE-manager
