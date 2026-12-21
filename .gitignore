@@ -1,0 +1,35 @@
+# .NET build artifacts
+bin/
+obj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.cache
+*.log
+
+# Visual Studio / VS Code
+.vs/
+.vscode/
+*.vsidx
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+
+# Publish / Packages
+[Pp]ublish/
+*.nupkg
+*.snupkg
+packages/
+
+# OS / Temp
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.tmp
+*.bak
+Clean-*.ps1
