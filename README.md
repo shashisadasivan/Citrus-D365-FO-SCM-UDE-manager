@@ -2,6 +2,12 @@
 
 A lightweight `.NET 10` CLI, local browser Web UI dashboard, and PowerShell 5.1+ / 7+ module for analyzing and safely cleaning **Dynamics 365 Finance & Operations Unified Developer Experience (UDE)** local storage under `%LOCALAPPDATA%\Microsoft\Dynamics365`.
 
+## Demo Video
+
+[![Watch the 60-Second Walkthrough](docs/assets/feature-banner.jpg)](https://youtu.be/igCwoKPieJc)
+
+Watch on YouTube: [https://youtu.be/igCwoKPieJc](https://youtu.be/igCwoKPieJc)
+
 ## What It Analyzes & Cleans
 
 1. **Application Versions (`<Root>\<Version>`)**: Tracks which `XPPConfig` `.json` files reference each version (detecting **Orphaned**, **SupersededOnly**, **Shared**, and **InUse** versions), separates `PackagesLocalDirectory` from large `DYNAMICSXREFDB.bak` files, and dynamically unlocks newly-orphaned versions via **Cascade Analysis** when older configs are selected for cleanup.
@@ -79,6 +85,7 @@ dotnet build CitrusD365UDEManager.sln -c Release
 ## Credits & Links
 
 - **Project Page:** https://shashisadasivan.github.io/Citrus-D365-FO-SCM-UDE-manager/
+- **Demo Video (YouTube):** https://youtu.be/igCwoKPieJc
 - **Made by:** Citrus technologies NZ
 - **Website:** http://citrusD365.com
 - **GitHub:** https://github.com/shashisadasivan/Citrus-D365-FO-SCM-UDE-manager
